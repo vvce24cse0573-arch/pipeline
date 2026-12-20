@@ -22,13 +22,19 @@ pipeline {
             }
         }
 
-        stage('3. Build & Tag Docker Image') {
-            steps {
-                echo "Building Docker image..."
+        
+stage('3. Build & Tag Docker Image') {
+    steps {
+        echo "Checking Docker path from Jenkins..."
 
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
-            }
-        }
+        bat 'echo %PATH%'
+        bat 'where docker'
+        bat 'docker --version'
+
+        echo "Docker check completed."
+    }
+}
+
 
         stage('4. Push Image to Registry') {
             steps {
