@@ -32,7 +32,7 @@ pipeline {
 
         stage('4. Push Image to Registry') {
             steps {
-                echo "Pushing versioned and latest tags to local registry..."
+                echo "Pushing images to local registry..."
 
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
@@ -42,11 +42,11 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Docker image pushed successfully."
+            echo "Pipeline succeeded! Image pushed to local registry."
         }
 
         failure {
-            echo "Pipeline failed. Check the Console Output."
+            echo "Pipeline failed. Check Console Output."
         }
     }
 }
