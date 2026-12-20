@@ -23,17 +23,24 @@ pipeline {
         }
 
         
+
 stage('3. Build & Tag Docker Image') {
     steps {
-        echo "Checking Docker path from Jenkins..."
+        withEnv(["PATH+DOCKER=C:\\Users\\Jeevitha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"]) {
 
-        bat 'echo %PATH%'
-        bat 'where docker'
-        bat 'docker --version'
+            echo "Checking Docker..."
 
-        echo "Docker check completed."
+            bat 'where docker'
+            bat 'docker --version'
+            bat 'docker ps'
+
+            echo "Building Docker image..."
+
+            bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+        }
     }
 }
+
 
 
         stage('4. Push Image to Registry') {
